@@ -23,10 +23,10 @@ Visit [**xGh05t_Scripts**](https://github.com/xGh05t/xScripts) for scripting pro
 </h1>
 
 <div align="center">
-  
-| Site | WriteUps/Notes | PWNED | 
-|:---:|:---:|:---:|
-| [HackTheBox](https://app.hackthebox.com/profile/355956) | [**Notes**](https://github.com/xGh05t/HTB) | <a href="https://app.hackthebox.com/profile/355956"><img src="http://www.hackthebox.com/badge/image/355956" alt="HackTheBox"></a> |
 
-  
+| Site | WriteUps/Notes | PWNED |
+|:---:|:---:|:---:|
+| [Hack The Box](https://app.hackthebox.com/profile/355956) | [**Notes**](https://github.com/xGh05t/HTB) | [![Hack The Box](https://www.htbbadge.tech/api/badge?user=355956)](https://app.hackthebox.com/profile/355956) |
+| [TryHackMe](https://tryhackme.com/p/xGh05t) | [**Notes**](https://github.com/xGh05t/THM) | [![TryHackMe](https://tryhackme-badges.s3.amazonaws.com/xGh05t.png)](https://tryhackme.com/p/xGh05t) |
+
 </div>
