@@ -1,0 +1,90 @@
+name: Update TryHackMe Badge
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-badge:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Generate official THM badge
+        env:
+          THM_BADGE_URL: ${{ secrets.THM_BADGE_URL }}
+        run: |
+          mkdir -p assets
+
+          python <<'PY'
+          import os
+          import html
+          from playwright.sync_api import sync_playwright
+
+          url = html.escape(os.environ["THM_BADGE_URL"], quote=True)
+
+          document = f"""
+          <html>
+          <body style="margin:0;background:transparent">
+          <div id="badge" style="display:inline-block">
+            <script src="{url}"></script>
+          </div>
+          </body>
+          </html>
+          """
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(
+                  viewport={"width": 1200, "height": 500},
+                  device_scale_factor=2
+              )
+              page.set_content(document)
+
+              found = False
+
+              for _ in range(20):
+                  page.wait_for_timeout(1000)
+                  for frame in page.frames:
+                      try:
+                          if "xgh05t" in frame.locator(
+                              "body"
+                          ).inner_text(timeout=1000).lower():
+                              found = True
+                              break
+                      except Exception:
+                          pass
+                  if found:
+                      break
+
+              if not found:
+                  raise RuntimeError("Could not verify THM badge content")
+
+              badge = page.locator("#badge")
+              badge.screenshot(
+                  path="assets/thm.png",
+                  omit_background=True
+              )
+
+              browser.close()
+          PY
+
+      - name: Commit updated badge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/thm.png
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update TryHackMe profile badge"
+            git push
+          fi
